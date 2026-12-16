@@ -1,0 +1,16 @@
+# Dossier temporaire du navigateur
+.DS_Store
+Thumbs.db
+
+# Fichiers de l'éditeur
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Dépendances Node.js
+node_modules/
+
+# Logs
+*.log
