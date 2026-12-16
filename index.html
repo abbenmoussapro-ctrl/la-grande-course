@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1118">
+  <title>La Grande Course — Marble Race 9:16</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="auto">
+  <main class="studio">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="La Grande Course">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>LA GRANDE COURSE</span>
+      </a>
+      <div class="masthead-right">
+        <span class="badge">FORMAT 9:16</span>
+        <span class="edition">MANCHE <b id="edition">01</b></span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Options du circuit">
+      <div class="theme-pills" role="group" aria-label="Direction artistique">
+        <button class="pill active" data-theme="auto" type="button">Auto</button>
+        <button class="pill" data-theme="obsidian" type="button">Obsidienne</button>
+        <button class="pill" data-theme="neon" type="button">Cyber Néon</button>
+        <button class="pill" data-theme="zen" type="button">Jardin Zen</button>
+        <button class="pill" data-theme="magma" type="button">Magma</button>
+      </div>
+      <div class="toolbar-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="Activer ou couper le son">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundLabel">Son</span>
+        </button>
+        <button id="rerollTrack" class="icon-btn" type="button" title="Générer un nouveau tracé">
+          <span aria-hidden="true">↻</span>
+          <span>Tracé</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="stage-shell" aria-label="Arène de course verticale">
+      <div class="scoreboard">
+        <div class="score-cell">
+          <span class="label">EN COURSE</span>
+          <strong id="remaining">12</strong>
+        </div>
+        <div class="race-status">
+          <i id="statusDot"></i>
+          <span id="status">PRÊTS AU DÉPART</span>
+        </div>
+        <div class="score-cell right">
+          <span class="label">CHRONO</span>
+          <strong id="timer">00.0s</strong>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="game" width="405" height="720" aria-label="Course de billes verticale 9:16 avec douze concurrents, obstacles dynamiques et podium" role="img"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="trophy" id="overlayIcon">✦</div>
+            <p class="overlay-kicker" id="overlayKicker">NOUVELLE MANCHE</p>
+            <h1 id="overlayTitle">Faites vos jeux.</h1>
+            <p class="overlay-copy" id="overlayCopy">12 concurrents sur la même ligne.<br>Obstacles aléatoires, retournements et un seul champion.</p>
+            <div class="podium-list" id="podiumList" hidden></div>
+            <button id="play" class="play" type="button">
+              <span id="playText">Lancer la course</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <span><kbd>ESPACE</kbd> ou <kbd>CLIC</kbd> pour lancer</span>
+        <span class="circuit-tag" id="circuitTag">CIRCUIT : STUDIO OBSIDIENNE</span>
+      </div>
+    </section>
+
+    <section class="history-bar" aria-label="Derniers vainqueurs">
+      <span class="history-label">PALMARÈS</span>
+      <div class="history-list" id="historyList">
+        <span class="history-empty">Aucune manche terminée</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
